@@ -1000,6 +1000,18 @@ export const portfolio = {
     verifyLabel: 'View Credential',
     items: [
       {
+            "id": "ndy0wnns20zl",
+            "kind": "certificate",
+            "title": "IBM RAG and Agentic AI",
+            "issuer": "IBM",
+            "issued": "Dec 25, 2026",
+            "credentialId": "NDY0WNNS20ZL",
+            "skills": [],
+            "image": "/assets/credentials/ndy0wnns20zl.webp",
+            "fileUrl": "/assets/credentials/ndy0wnns20zl.pdf",
+            "credentialUrl": "https://coursera.org/share/ffa517ef0f2a88dcbb1b9f841da4c934"
+      },
+      {
             "id": "i9l9ohtfdrx7",
             "kind": "certificate",
             "title": "Machine Learning",

@@ -41,7 +41,7 @@ describe('portfolio visitor journeys', () => {
     const dialog = screen.getByRole('dialog', { name: 'Machine Learning' })
     expect(within(dialog).queryByRole('heading')).not.toBeInTheDocument()
     expect(within(dialog).getByRole('img', { name: 'Machine Learning' })).toHaveAttribute('src', '/assets/credentials/i9l9ohtfdrx7.webp')
-    expect(screen.getAllByRole('link', { name: 'Open Document' })[0]).toHaveAttribute('href', '/assets/credentials/i9l9ohtfdrx7.pdf')
+    expect(within(trigger.closest('article')!).getByRole('link', { name: 'Open Document' })).toHaveAttribute('href', '/assets/credentials/i9l9ohtfdrx7.pdf')
     expect(document.body.style.overflow).toBe('hidden')
     const close = within(dialog).getByRole('button', { name: 'Close image preview' })
     await user.tab()
@@ -201,7 +201,8 @@ describe('portfolio visitor journeys', () => {
   it('previews only professional certificates and links to the complete collection', () => {
     render(<App />)
     const section = screen.getByRole('region', { name: 'Certifications' })
-    expect(within(section).getAllByRole('article')).toHaveLength(2)
+    expect(within(section).getAllByRole('article')).toHaveLength(3)
+    expect(within(section).getByRole('heading', { name: 'IBM RAG and Agentic AI' })).toBeInTheDocument()
     expect(within(section).getByRole('heading', { name: 'Machine Learning' })).toBeInTheDocument()
     expect(within(section).getByRole('heading', { name: 'IBM Data Science' })).toBeInTheDocument()
     expect(within(section).getByRole('link', { name: 'View All Courses' })).toHaveAttribute('href', '/certifications')
@@ -216,12 +217,15 @@ describe('portfolio visitor journeys', () => {
   it('lists the uploaded certificates and courses with real previews and document links', () => {
     window.history.replaceState(null, '', '/certifications')
     render(<App />)
-    expect(screen.getAllByRole('article')).toHaveLength(19)
+    expect(screen.getAllByRole('article')).toHaveLength(20)
+    const newCertificate = screen.getByRole('heading', { name: 'IBM RAG and Agentic AI' }).closest('article')!
+    expect(within(newCertificate).getByRole('link', { name: 'Open Document' })).toHaveAttribute('href', '/assets/credentials/ndy0wnns20zl.pdf')
+    expect(within(newCertificate).getByRole('link', { name: 'View Credential' })).toHaveAttribute('href', 'https://coursera.org/share/ffa517ef0f2a88dcbb1b9f841da4c934')
     expect(screen.getByRole('heading', { name: 'IBM Data Science' })).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'Intro to Machine Learning' })).toBeInTheDocument()
-    expect(screen.getAllByRole('link', { name: 'Open Document' })).toHaveLength(19)
-    expect(screen.getAllByRole('link', { name: 'View Credential' })).toHaveLength(18)
-    expect(document.querySelectorAll('img.certificate-document')).toHaveLength(19)
+    expect(screen.getAllByRole('link', { name: 'Open Document' })).toHaveLength(20)
+    expect(screen.getAllByRole('link', { name: 'View Credential' })).toHaveLength(19)
+    expect(document.querySelectorAll('img.certificate-document')).toHaveLength(20)
     expect(document.querySelectorAll('.credential-group .certification-grid')).toHaveLength(2)
     for (const image of document.querySelectorAll('img.certificate-document')) {
       expect(image.closest('details')).toBeNull()
