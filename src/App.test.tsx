@@ -217,15 +217,15 @@ describe('portfolio visitor journeys', () => {
   it('lists the uploaded certificates and courses with real previews and document links', () => {
     window.history.replaceState(null, '', '/certifications')
     render(<App />)
-    expect(screen.getAllByRole('article')).toHaveLength(20)
+    expect(screen.getAllByRole('article')).toHaveLength(30)
     const newCertificate = screen.getByRole('heading', { name: 'IBM RAG and Agentic AI' }).closest('article')!
     expect(within(newCertificate).getByRole('link', { name: 'Open Document' })).toHaveAttribute('href', '/assets/credentials/ndy0wnns20zl.pdf')
     expect(within(newCertificate).getByRole('link', { name: 'View Credential' })).toHaveAttribute('href', 'https://coursera.org/share/ffa517ef0f2a88dcbb1b9f841da4c934')
     expect(screen.getByRole('heading', { name: 'IBM Data Science' })).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'Intro to Machine Learning' })).toBeInTheDocument()
-    expect(screen.getAllByRole('link', { name: 'Open Document' })).toHaveLength(20)
-    expect(screen.getAllByRole('link', { name: 'View Credential' })).toHaveLength(19)
-    expect(document.querySelectorAll('img.certificate-document')).toHaveLength(20)
+    expect(screen.getAllByRole('link', { name: 'Open Document' })).toHaveLength(30)
+    expect(screen.getAllByRole('link', { name: 'View Credential' })).toHaveLength(29)
+    expect(document.querySelectorAll('img.certificate-document')).toHaveLength(30)
     expect(document.querySelectorAll('.credential-group .certification-grid')).toHaveLength(2)
     for (const image of document.querySelectorAll('img.certificate-document')) {
       expect(image.closest('details')).toBeNull()
